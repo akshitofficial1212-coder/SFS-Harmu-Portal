@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  background: #0a0a0c;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  background: #0a0a0c;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  color: #ffffff;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+.font-display {
+  font-family: 'Syne', 'Archivo', 'DM Sans', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.font-impact {
+  font-family: 'Archivo', 'Syne', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .font-display {
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+  }
+  .font-impact {
+    letter-spacing: -0.05em;
+    line-height: 0.86;
+  }
+}
+
+.font-mono-meta {
+  font-family: 'DM Mono', monospace;
+  letter-spacing: -0.01em;
+}
+
+/* Scroll container for narrative comprehension and timeline progression */
+.scroll-container {
+  height: 2000vh;
+  position: relative;
+  background: #c70717;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+@media (max-width: 768px) {
+  .scroll-container {
+    height: 1200vh;
+  }
+}
+
+/* Fixed Fullscreen Stage */
+.stage-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #c70717;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  user-select: none;
+  z-index: 10;
+  contain: strict;
+  content-visibility: auto;
+}
+
+.stage-container button,
+.stage-container a,
+.stage-container input,
+.stage-container select,
+.stage-container textarea,
+.stage-container [role="button"] {
+  pointer-events: auto;
+}
+
+/* Video element for smooth scroll-driven dance playback */
+.dancer-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #c70717;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  .dancer-video {
+    object-fit: contain;
+  }
+}
+
+/* Canvas for 60/120 FPS scrubbing with GPU acceleration */
+.dancer-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+  pointer-events: none;
+  background: #c70717;
+  contain: strict;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Reduced motion preference fallback */
+@media (prefers-reduced-motion: reduce) {
+  .dancer-canvas {
+    display: none;
+  }
+
+  .stage-container {
+    background:
+      url("/assets/dancer-poster.jpg")
+      center / cover no-repeat;
+  }
+}
+
+/* Light animation for scroll guide infographic */
+@keyframes lightBeamSweep {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(220%);
+    opacity: 0;
+  }
+}
+
+@keyframes lightPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(255, 215, 0, 0.7), 0 0 35px rgba(255, 80, 80, 0.35);
+    border-color: rgba(255, 230, 150, 1);
+  }
+}
+
+@keyframes lightRaysRadiate {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.25;
+  }
+}
+
+.animate-beam-sweep {
+  animation: lightBeamSweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-light-pulse {
+  animation: lightPulseGlow 2.2s ease-in-out infinite;
+}
+
+.animate-light-radiate {
+  animation: lightRaysRadiate 2.5s ease-in-out infinite;
+}

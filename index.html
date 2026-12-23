@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function() {
+        // Privacy & Security: Immediately neutralize console logging in browser
+        var noop = function() {};
+        window.console.log = noop;
+        window.console.info = noop;
+        window.console.debug = noop;
+        window.console.group = noop;
+        window.console.groupEnd = noop;
+        window.console.groupCollapsed = noop;
+        window.console.dir = noop;
+        window.console.table = noop;
+
+        // 1. Globally intercept unhandled rejections related to WebSocket / Vite HMR
+        window.addEventListener('unhandledrejection', function(event) {
+          var reason = event && event.reason;
+          var msg = (reason && (reason.message || String(reason))) || '';
+          if (/websocket/i.test(msg) || /closed without opened/i.test(msg)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+
+        // 2. Globally intercept error events related to WebSocket
+        window.addEventListener('error', function(event) {
+          var msg = (event && (event.message || '')) || '';
+          if (/websocket/i.test(msg) || /closed without opened/i.test(msg)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+
+        // 3. Filter console error/warning spam for Vite HMR connection failure in environments where HMR is disabled
+        var origConsoleError = console.error;
+        console.error = function() {
+          var firstArg = arguments[0];
+          if (typeof firstArg === 'string' && (firstArg.indexOf('[vite] failed to connect to websocket') !== -1 || firstArg.indexOf('WebSocket closed without opened') !== -1)) {
+            return;
+          }
+          origConsoleError.apply(console, arguments);
+        };
+
+        var origConsoleWarn = console.warn;
+        console.warn = function() {
+          var firstArg = arguments[0];
+          if (typeof firstArg === 'string' && (firstArg.indexOf('[vite] failed to connect to websocket') !== -1 || firstArg.indexOf('WebSocket closed without opened') !== -1)) {
+            return;
+          }
+          origConsoleWarn.apply(console, arguments);
+        };
+
+        // 4. Intercept Vite HMR WebSocket constructor to gracefully simulate an open socket
+        var NativeWebSocket = window.WebSocket;
+        if (NativeWebSocket) {
+          window.WebSocket = function(url, protocols) {
+            var isViteHmr = false;
+            if (typeof protocols === 'string' && protocols === 'vite-hmr') {
+              isViteHmr = true;
+            } else if (Array.isArray(protocols) && protocols.indexOf('vite-hmr') !== -1) {
+              isViteHmr = true;
+            } else if (typeof url === 'string' && (url.indexOf('vite-hmr') !== -1 || url.indexOf('token=') !== -1)) {
+              isViteHmr = true;
+            }
+
+            if (isViteHmr) {
+              var target = new EventTarget();
+              target.readyState = 1; // WebSocket.OPEN
+              target.CONNECTING = 0;
+              target.OPEN = 1;
+              target.CLOSING = 2;
+              target.CLOSED = 3;
+              target.url = url;
+              target.protocol = 'vite-hmr';
+              target.binaryType = 'blob';
+              target.bufferedAmount = 0;
+              target.extensions = '';
+              target.onopen = null;
+              target.onclose = null;
+              target.onerror = null;
+              target.onmessage = null;
+              target.send = function() {};
+              target.close = function() {
+                target.readyState = 3;
+              };
+              setTimeout(function() {
+                var evt = new Event('open');
+                target.dispatchEvent(evt);
+                if (typeof target.onopen === 'function') target.onopen(evt);
+              }, 0);
+              return target;
+            }
+            return new NativeWebSocket(url, protocols);
+          };
+          window.WebSocket.prototype = NativeWebSocket.prototype;
+          window.WebSocket.CONNECTING = 0;
+          window.WebSocket.OPEN = 1;
+          window.WebSocket.CLOSING = 2;
+          window.WebSocket.CLOSED = 3;
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sfsharmucultural2026</title>
+    <meta name="description" content="sfsharmucultural2026 – CULTURAL PROGRAM ST.FRANCIS,HARMU. An interactive cultural celebration stage calling for performers: GOT TALENT? Then Make a Start!" />
+    <meta property="og:title" content="sfsharmucultural2026" />
+    <meta property="og:description" content="sfsharmucultural2026 – CULTURAL PROGRAM ST.FRANCIS,HARMU. An interactive cultural celebration stage calling for performers: GOT TALENT? Then Make a Start!" />
+    <meta property="og:site_name" content="sfsharmucultural2026" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="sfsharmucultural2026" />
+    <meta name="twitter:description" content="sfsharmucultural2026 – CULTURAL PROGRAM ST.FRANCIS,HARMU. An interactive cultural celebration stage calling for performers: GOT TALENT? Then Make a Start!" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
